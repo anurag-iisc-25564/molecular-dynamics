@@ -95,46 +95,74 @@ $$
 - Expand the potential energy using Taylor's theorem around the equilibrium position
 
 $$
- U(r)=U(r_0)+U'(r_0)(r-r_0) 
-
- +\frac{1}{2}U''(r_0)(r-r_0)^2+\cdots 
+ U(r)=U(r_0)+U'(r_0)(r-r_0) +\frac{1}{2}U''(r_0)(r-r_0)^2+\cdots 
 $$
+
 
 - since $r_{0}$ is the equilibrium separation, 
 
 $$
-
- U'(r_0) =0 \\
- \\
-  U(r) \approx U(r_0)+\frac12 k(r-r_0)^2 
-
+U'(r_0) =0 \\\\
+U(r) \approx U(r_0)+\frac12 k(r-r_0)^2 
 $$
 
-where $$k = U''(r_0)$$ 
+where 
+
+$$
+k = U''(r_0)
+$$ 
 
 - Effective spring constant using Lennard-Jones potential :
 
- $$ U''(r)=4\epsilon \left[ 156\frac{\sigma^{12}}{r^{14}} -42\frac{\sigma^6}{r^8} \right]$$
+
+ $$
+U''(r)=4\epsilon \left[ 156\frac{\sigma^{12}}{r^{14}} -42\frac{\sigma^6}{r^8} \right]
+$$
+
  
-substituting the $r_0$ , it becomes , $$k \approx \frac{57.146\epsilon}{\sigma^2}$$ 
+substituting the $r_0$ , it becomes , 
+
+
+$$
+k \approx \frac{57.146\epsilon}{\sigma^2}
+$$ 
 
 - Concept of reduced mass, since both atoms are moving we cannot treat one atom as a fixed wall
 - From our equations,
 
+
+$$
+m\ddot{x}_1 = -F(r) \\
+m\ddot{x}_2 = F(r)
 $$
 
-m\ddot{x}_1 = -F(r) \\
-m\ddot{x}_2 = F(r) $$
+
 because , $r = x_2 - x_1$ 
-$$\ddot{r} = \ddot{x}_2 - \ddot{x}_1 \\
-\ddot{r} = \frac{2F(r)}{m} $$
-therefore$$\frac{m}{2}\,\ddot{r} = F(r) $$
+
+$$
+\ddot{r} = \ddot{x}_2 - \ddot{x}_1 \\
+\ddot{r} = \frac{2F(r)}{m}
+$$
+
+
+therefore
+
+$$
+\frac{m}{2}\,\ddot{r} = F(r)
+$$
 we define the reduced mass
-$$\mu = \frac{m}{2} $$
+
+$$
+\mu = \frac{m}{2}
+$$
+
+
 In general, for two masses
+
 $$
 \boxed{\mu = \frac{m_1 m_2}{m_1 + m_2}}
 $$
+
 
 
 - Theoretical vibration period : $$\boxed{T = \pi \sqrt{\frac{\mu}{k}} }$$

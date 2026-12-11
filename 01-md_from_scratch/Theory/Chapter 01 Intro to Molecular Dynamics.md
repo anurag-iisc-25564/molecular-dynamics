@@ -6,7 +6,12 @@
 	1. ***Repulsion*** : When atoms become too close, overlapping electron clouds produce strong repulsion.
 	2. ***Attraction*** : At suitable larger separations, attractive interactions pull atoms towards each other.
 	3. ***Equilibrium*** : At a particular separation, the attractive and repulsive contributions balance.
-- Governing equation : $$\vec{F_{i}} = m_{i} \vec{a_{i}}  \implies m_{i}  \frac{d^2 \vec{r_{i}}}{dt^2} = \vec{F_{i}}$$ 
+- Governing equation :
+
+$$
+\vec{F_{i}} = m_{i} \vec{a_{i}}  \implies m_{i}  \frac{d^2 \vec{r_{i}}}{dt^2} = \vec{F_{i}}
+$$
+ 
 - But how do we calculate forces? Using a potential energy function:
 
 $$
