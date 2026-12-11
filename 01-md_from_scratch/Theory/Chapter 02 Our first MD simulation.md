@@ -102,7 +102,9 @@ $$
 - since $r_{0}$ is the equilibrium separation, 
 
 $$
-U'(r_0) =0 \\\\
+U'(r_0) =0
+$$
+$$
 U(r) \approx U(r_0)+\frac12 k(r-r_0)^2 
 $$
 
@@ -132,7 +134,9 @@ $$
 
 
 $$
-m\ddot{x}_1 = -F(r) \\
+m\ddot{x}_1 = -F(r)
+$$
+$$
 m\ddot{x}_2 = F(r)
 $$
 
@@ -140,7 +144,8 @@ $$
 because , $r = x_2 - x_1$ 
 
 $$
-\ddot{r} = \ddot{x}_2 - \ddot{x}_1 \\
+\ddot{r} = \ddot{x}_2 - \ddot{x}_1
+$$$$
 \ddot{r} = \frac{2F(r)}{m}
 $$
 
@@ -165,6 +170,10 @@ $$
 
 
 
-- Theoretical vibration period : $$\boxed{T = \pi \sqrt{\frac{\mu}{k}} }$$
+- Theoretical vibration period : 
+
+$$
+\boxed{T = \pi \sqrt{\frac{\mu}{k}} }
+$$
 
 
