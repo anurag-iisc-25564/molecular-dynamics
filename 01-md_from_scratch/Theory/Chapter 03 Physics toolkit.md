@@ -68,13 +68,23 @@ $$
 - Therefore we introduce a ***Truncated potential*** 
 
 $$
-U_{\text{trunc}}(r)= \begin{cases} U(r),&r<r_c \cr 0,&r\geq r_c \end{cases}
+U_{\text{trunc}}(r) =
+\begin{cases}
+U(r), & r \lt r_c \\
+0, & r \geq r_c
+\end{cases}
 $$
 
 But we need to eliminate the discontinuity at the boundary $r = r_c$ , thus we define ***shifted potential***.
 
 $$
- \boxed{ U_{\text{shift}}(r)= \begin{cases} U(r)-U(r_c),&r<r_c \cr 0,&r\geq r_c \end{cases} }
+\boxed{
+U_{\text{shift}}(r) =
+\begin{cases}
+U(r) - U(r_c), & r \lt r_c \\
+0, & r \geq r_c
+\end{cases}
+}
 $$
 
 > ***Tail corrections*** : Even though individual interactions beyond the cut-off are weak, there can be many such atoms. Tail corrections approximately account for these neglected long-range interactions in suitable homogeneous systems.
