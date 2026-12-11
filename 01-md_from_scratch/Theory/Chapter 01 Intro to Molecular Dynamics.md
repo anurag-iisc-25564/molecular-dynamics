@@ -7,16 +7,19 @@
 	2. ***Attraction*** : At suitable larger separations, attractive interactions pull atoms towards each other.
 	3. ***Equilibrium*** : At a particular separation, the attractive and repulsive contributions balance.
 - Governing equation : $\vec{F_{i}} = m_{i} \vec{a_{i}}  \implies m_{i}  \frac{d^2 \vec{r_{i}}}{dt^2} = \vec{F_{i}}$ 
-- But, how do we calculate forces ? using Potential energy function :
+- But how do we calculate forces? Using a potential energy function:
 
-$U = U(\vec{r_{1}},\vec{r_{2}},...,\vec{r_{N}})$ 
-$\vec{F_{i}}=-\nabla_{i}{U}$ 
-where , 
-$$ U_{i} =
-\begin{bmatrix}
-\frac{\partial{U}}{\partial{x_{i}}} \\
-\frac{\partial{U}}{\partial{y_{i}}} \\
-\frac{\partial{U}}{\partial{z_{i}}}
+$$
+U = U(\vec{r}_1, \vec{r}_2, \dots, \vec{r}_N), \qquad \vec{F}_i = -\nabla_i U
+$$
+
+where
+
+$$
+\nabla_i U = \begin{bmatrix}
+\dfrac{\partial U}{\partial x_i} \\
+\dfrac{\partial U}{\partial y_i} \\
+\dfrac{\partial U}{\partial z_i}
 \end{bmatrix}
 $$
 - We use different types of force fields for different applications

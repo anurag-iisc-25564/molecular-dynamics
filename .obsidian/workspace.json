@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01-md_from_scratch/Theory/Chapter 02 Our first MD simulation.md",
+                "file": "01-md_from_scratch/Theory/Chapter 01 Intro to Molecular Dynamics.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Chapter 02 Our first MD simulation"
+              "title": "Chapter 01 Intro to Molecular Dynamics"
             }
           }
         ]
@@ -83,8 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "a28e56d060f245ee",
@@ -188,8 +187,8 @@
   },
   "active": "019fe4c05bccd10f",
   "lastOpenFiles": [
-    "attachments/output2.png",
     "01-md_from_scratch/Theory/Chapter 02 Our first MD simulation.md",
+    "attachments/output2.png",
     "attachments/Pasted image 20261211111933.png",
     "01-md_from_scratch/Code",
     "attachments/Pasted image 20261211105625.png",
