@@ -68,13 +68,13 @@ $$
 - Therefore we introduce a ***Truncated potential*** 
 
 $$
- U_{\text{trunc}}(r)= \begin{cases} U(r),&r<r_c\\ 0,&r\geq r_c \end{cases}
+U_{\text{trunc}}(r)= \begin{cases} U(r),&r<r_c \cr 0,&r\geq r_c \end{cases}
 $$
 
 But we need to eliminate the discontinuity at the boundary $r = r_c$ , thus we define ***shifted potential***.
 
 $$
- \boxed{ U_{\text{shift}}(r)= \begin{cases} U(r)-U(r_c),&r<r_c\\ 0,&r\geq r_c \end{cases} }
+ \boxed{ U_{\text{shift}}(r)= \begin{cases} U(r)-U(r_c),&r<r_c \cr 0,&r\geq r_c \end{cases} }
 $$
 
 > ***Tail corrections*** : Even though individual interactions beyond the cut-off are weak, there can be many such atoms. Tail corrections approximately account for these neglected long-range interactions in suitable homogeneous systems.
@@ -105,13 +105,13 @@ $$
 
 
 $$
-U^*(r^*) = 4[(r^*)^{-12}-(r^*)^{-6}]
+U^{*}(r^{*}) = 4[(r^{*})^{-12}-(r^{*})^{-6}]
 $$
 
 - Hence in this system we have :
 
 $$
- \boxed{\sigma^*=\epsilon^*=m_0^*=k_B^*=1}
+ \boxed{\sigma^{*}=\epsilon^{*}=m_0^{*}=k_B^{*}=1}
 $$
 
 
