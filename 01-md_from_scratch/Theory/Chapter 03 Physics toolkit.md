@@ -178,3 +178,101 @@ $$
 
 ### Maxwell-Boltzmann distribution
 
+- At thermal equilibrium, each velocity component follows a normal distribution: 
+
+$$
+v_x,v_y,v_z\sim \mathcal N \left(0,\frac{k_BT}{m}\right) 
+$$
+
+- for a normal random variable :
+
+$$
+f(x)=\frac{1}{\sqrt{2\pi s^2}} e^{-\frac{(x-\mu)^2}{2s^2}}
+$$
+
+therefore, for this velocity we have the distribution :
+
+$$
+\boxed{ f_{v_x}(v_x)= \sqrt{\frac{m}{2\pi k_BT}} e^{-\frac{mv_x^2}{2k_BT}} } 
+$$
+
+thus, the joint probability density becomes
+
+$$
+f(v_x,v_y,v_z)= \left(\frac{m}{2\pi k_BT}\right)^{3/2} e^{-\frac{m(v_x^2+v_y^2+v_z^2)}{2k_BT}} 
+$$
+
+
+Now we transform to polar coordinates and obtain, the following relation :
+
+
+$$
+\boxed{ f(v)=4\pi \left(\frac{m}{2\pi k_BT}\right)^{3/2} v^2e^{-\frac{mv^2}{2k_BT}} }
+$$
+
+### Pressure and the virial equation
+
+- Ordinary, we define pressure as 
+
+$$
+P = \frac{F}{A}
+$$
+
+But most bulk MD simulations use periodic boundary conditions, meaning there are no physical container walls. We calculate pressure using the ***virial equation***. 
+
+$$
+P = \frac{2K}{3V} + \frac{1}{3V} \Sigma_{i<j}  \vec{r_{ij}} \cdot \vec{F_{ij}} 
+$$
+
+it has two contributions :
+1. The ***kinetic contribution*** -
+
+$$
+P_{kinetic} = \frac{2K}{3V}
+$$
+
+using
+
+$$
+2K = N_f k_B T
+$$
+
+we get 
+
+$$
+P_{kinetic} = \frac{N_fk_BT}{3V}
+$$
+
+for unconstrained particles, $N_f = 3N$ , giving the ***ideal gas equation***.
+
+2. The ***interaction contribution*** -
+
+$$
+P_{virial} =  \frac{1}{3V} \Sigma_{i<j}  \vec{r_{ij}} \cdot \vec{F_{ij}}
+$$
+
+if $\vec{r_{ij}} \cdot \vec{F_{ij}} \gt 0$ , then ***Repulsion*** 
+if $\vec{r_{ij}} \cdot \vec{F_{ij}} \lt 0$ , then ***Attraction***
+
+
+### Statistical ensembles
+
+- An ensemble describes the statistical conditions under which our system is simulated.
+- There are three fundamental ensembles in MD
+
+![](../../attachments/Pasted%20image%2020261211145035.png)
+
+1. ***NVE*** ***( No. of particles, Volume, Energy) -*** ***Microcanonical ensemble*** 
+	- Number of particles is constant.
+	- Volume is constant.
+	- Total energy is conserved
+
+2. ***NVT ( No. of particles, Volume , Temperature ) - Canonical ensemble***
+	-  The system can exchange energy with a thermal reservoir.
+	- A computational mechanism called a ***thermostat*** maintains the target temperature statistically.
+	- Total energy can fluctuate.
+
+3. ***NPT ( No. of particles, Pressure, Temperature) - Isothermal-isobaric ensemble***
+	- The simulation box can expand or contract.
+	- We need a thermostat to control temperature and a ***barostat*** to control pressure.
+	- This is useful when we want to determine the equilibrium density of a material at specified temperature and pressure.
