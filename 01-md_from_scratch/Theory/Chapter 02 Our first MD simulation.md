@@ -84,7 +84,7 @@ $$
 
 > We will derive this later, for now just understand the sequence.
 
-- Now lets move to python for implementation.  ![](<../code/01_first_simulation.ipynb>)
+- Now lets move to python for implementation. ( check the ***01_first_simulation.ipynb*** file in the code folder) ![](<../code/01_first_simulation.ipynb>)
 - What we see :
 ![](../../attachments/Pasted%20image%2020261211111933.png)
 
