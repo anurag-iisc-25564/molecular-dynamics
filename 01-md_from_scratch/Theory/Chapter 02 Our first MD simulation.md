@@ -1,3 +1,5 @@
+ All the corresponding python implementation are present in ***01_first_simulation.ipynb*** in the code section
+
 ### Defining our physical system 
 
 - Consider two ***argon*** atoms placed along the x-axis
@@ -84,7 +86,8 @@ $$
 
 > We will derive this later, for now just understand the sequence.
 
-- Now lets move to python for implementation. ( check the ***01_first_simulation.ipynb*** file in the code folder) ![](<../code/01_first_simulation.ipynb>)
+- Now lets move to python for implementation. ( check the ***01_first_simulation.ipynb*** file in the code folder) 
+
 - What we see :
 ![](../../attachments/Pasted%20image%2020261211111933.png)
 
