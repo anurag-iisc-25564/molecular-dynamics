@@ -6,7 +6,7 @@
 	1. ***Repulsion*** : When atoms become too close, overlapping electron clouds produce strong repulsion.
 	2. ***Attraction*** : At suitable larger separations, attractive interactions pull atoms towards each other.
 	3. ***Equilibrium*** : At a particular separation, the attractive and repulsive contributions balance.
-- Governing equation : $\vec{F_{i}} = m_{i} \vec{a_{i}}  \implies m_{i}  \frac{d^2 \vec{r_{i}}}{dt^2} = \vec{F_{i}}$ 
+- Governing equation : $$\vec{F_{i}} = m_{i} \vec{a_{i}}  \implies m_{i}  \frac{d^2 \vec{r_{i}}}{dt^2} = \vec{F_{i}}$$ 
 - But how do we calculate forces? Using a potential energy function:
 
 $$
@@ -34,8 +34,11 @@ $$
 
 - For many atom systems the forces simply add according to the rules of vector addition, but the potentials for a pair of coupled equations
 
-$\vec{F_{i}} = \Sigma_{j \neq i}^N \vec{F_{ij}}$ 
-$U =\Sigma_{i=1}^N \Sigma_{j=i+1}^N U(\vec{r_{ij}}) \text{    where, } \vec{r_{ij}} = |\vec{r_{i}} - \vec{r_{j}}|$  
+$$\vec{F_{i}} = \Sigma_{j \neq i}^N \vec{F_{ij}} \\
+\\
+U =\Sigma_{i=1}^N \Sigma_{j=i+1}^N U(\vec{r_{ij}})$$
+
+  where,$$\vec{r_{ij}} = |\vec{r_{i}} - \vec{r_{j}}|$$  
 
 |Method|Representation|Governing physics|
 |---|---|---|
