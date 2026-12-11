@@ -1,0 +1,40 @@
+# in.cu_elastic  -  Chapter 14: elastic constants C11, C12, C44 of copper
+# Strain the perfect crystal by +/- delta and measure the change in stress.
+# LAMMPS reports pressure (bar); stress = -pressure; 1 GPa = 10000 bar.
+# Run with:   lmp -in in.cu_elastic
+
+variable        potfile index ../potentials/Cu_u3.eam
+variable        delta equal 0.001            # 0.1 % strain
+units           metal
+atom_style      atomic
+boundary        p p p
+lattice         fcc 3.615
+region          box block 0 4 0 4 0 4
+create_box      1 box
+create_atoms    1 box
+pair_style      eam
+pair_coeff      1 1 ${potfile}
+neighbor        2.0 bin
+thermo_style    custom step pe pxx pyy pzz pxy
+
+# ---------- C11 and C12: stretch along x by +delta, then -delta ----
+change_box      all x scale $(1.0+v_delta) remap
+run             0
+variable        pxx_plus equal $(pxx)
+variable        pyy_plus equal $(pyy)
+change_box      all x scale $((1.0-v_delta)/(1.0+v_delta)) remap
+run             0
+variable        C11 equal -(v_pxx_plus-pxx)/(2*v_delta)/10000
+variable        C12 equal -(v_pyy_plus-pyy)/(2*v_delta)/10000
+print           "C11 = $(v_C11:%.1f) GPa    C12 = $(v_C12:%.1f) GPa"
+change_box      all x scale $(1.0/(1.0-v_delta)) remap   # back to the start
+
+# ---------- C44: shear the box (tilt xy) by +delta, then -delta ----
+change_box      all triclinic
+change_box      all xy final $(v_delta*ly) remap units box
+run             0
+variable        pxy_plus equal $(pxy)
+change_box      all xy final $(-v_delta*ly) remap units box
+run             0
+variable        C44 equal -(v_pxy_plus-pxy)/(2*v_delta)/10000
+print           "C44 = $(v_C44:%.1f) GPa"

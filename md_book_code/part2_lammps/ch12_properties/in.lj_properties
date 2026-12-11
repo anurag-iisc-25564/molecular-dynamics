@@ -1,0 +1,52 @@
+# in.lj_properties  -  Chapter 12: g(r), MSD, VACF and averages in LAMMPS
+# NIST benchmark state (T* = 0.85, rho* = 0.776, rc = 3.0 + tail).
+# Protocol as in part1_python/ch08_measuring.py: thermostat first,
+# then plain NVE for 100 time units while we measure.
+# Run with:   lmp -in in.lj_properties
+
+variable        T equal 0.85
+units           lj
+atom_style      atomic
+boundary        p p p
+lattice         fcc 0.776
+region          box block 0 5 0 5 0 5
+create_box      1 box
+create_atoms    1 box
+mass            1 1.0
+pair_style      lj/cut 3.0
+pair_coeff      1 1 1.0 1.0
+pair_modify     tail yes
+velocity        all create ${T} 2026 mom yes rot yes dist gaussian
+neighbor        0.3 bin
+neigh_modify    every 1 delay 0 check yes
+timestep        0.005
+
+# ---------- 1. equilibrate with a thermostat (50 time units) ---------
+fix             nve all nve
+fix             csvr all temp/csvr ${T} ${T} 0.5 2026
+thermo          2000
+run             10000
+unfix           csvr
+velocity        all scale ${T}           # start NVE at exactly T
+
+# ---------- 2. production: NVE, 20000 steps = 100 time units --------
+reset_timestep  0
+
+compute         myRDF all rdf 150                       # g(r) up to the cutoff
+fix             rdf all ave/time 100 200 20000 c_myRDF[*] file rdf.dat mode vector
+
+compute         myMSD all msd                           # <|r(t) - r(0)|^2>
+fix             msd all ave/time 10 1 10 c_myMSD[4] file msd.dat
+
+compute         myVACF all vacf                         # <v(t) . v(0)>
+fix             vacf all ave/time 5 1 5 c_myVACF[4] file vacf.dat
+
+variable        Tnow equal temp
+variable        Unow equal pe
+variable        Pnow equal press
+fix             avg all ave/time 10 2000 20000 v_Tnow v_Unow v_Pnow file averages.dat
+
+thermo_style    custom step temp pe etotal press
+thermo          2000
+run             20000
+print           "Now run:  python analyze_lj.py"

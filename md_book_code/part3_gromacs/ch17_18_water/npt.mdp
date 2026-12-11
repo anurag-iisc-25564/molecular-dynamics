@@ -1,0 +1,31 @@
+; npt.mdp - 100 ps at 298 K and 1 bar: the density adjusts
+integrator      = md
+dt              = 0.002
+nsteps          = 50000       ; 100 ps
+
+nstenergy       = 500
+nstlog          = 500
+nstxout-compressed = 500
+
+cutoff-scheme   = Verlet
+nstlist         = 10
+pbc             = xyz
+coulombtype     = PME
+rcoulomb        = 1.0
+vdwtype         = Cut-off
+rvdw            = 1.0
+DispCorr        = EnerPres
+
+tcoupl          = V-rescale
+tc-grps         = System
+tau-t           = 0.1
+ref-t           = 298
+pcoupl          = C-rescale   ; stochastic cell rescaling barostat
+pcoupltype      = isotropic   ; the box keeps its shape
+tau-p           = 2.0         ; ps
+ref-p           = 1.0         ; bar
+compressibility = 4.5e-5      ; 1/bar (water)
+
+continuation    = yes         ; continue from nvt.cpt ...
+gen-vel         = no          ; ... so keep those velocities
+constraints     = h-bonds

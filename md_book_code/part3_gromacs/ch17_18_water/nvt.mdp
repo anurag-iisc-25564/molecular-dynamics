@@ -1,0 +1,28 @@
+; nvt.mdp - 100 ps at constant volume and 298 K
+integrator      = md          ; leap-frog integrator
+dt              = 0.002       ; 2 fs
+nsteps          = 50000       ; 50000 x 2 fs = 100 ps
+
+nstenergy       = 500         ; energies every 1 ps (.edr)
+nstlog          = 500         ; log file every 1 ps
+nstxout-compressed = 500      ; positions every 1 ps (.xtc)
+
+cutoff-scheme   = Verlet
+nstlist         = 10
+pbc             = xyz
+coulombtype     = PME
+rcoulomb        = 1.0
+vdwtype         = Cut-off
+rvdw            = 1.0
+DispCorr        = EnerPres
+
+tcoupl          = V-rescale   ; Bussi stochastic velocity rescaling (Chapter 7)
+tc-grps         = System
+tau-t           = 0.1         ; ps
+ref-t           = 298         ; K
+pcoupl          = no          ; constant volume
+
+gen-vel         = yes         ; draw random velocities ...
+gen-temp        = 298         ; ... from Maxwell-Boltzmann at 298 K
+gen-seed        = -1          ; new random seed every time
+constraints     = h-bonds     ; (SETTLE keeps water rigid in any case)

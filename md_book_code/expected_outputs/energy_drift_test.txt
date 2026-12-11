@@ -1,0 +1,5 @@
+setting                         RMS fluctuation of E/N  largest |E - E0|
+plain cut-off, dt = 0.005                     1.62e-03          6.26e-03
+shifted,       dt = 0.010                     8.81e-04          3.61e-03
+shifted,       dt = 0.005                     2.15e-04          9.06e-04
+shifted,       dt = 0.002                     4.75e-05          2.78e-04

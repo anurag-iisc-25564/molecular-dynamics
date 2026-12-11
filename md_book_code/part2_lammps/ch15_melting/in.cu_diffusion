@@ -1,0 +1,37 @@
+# in.cu_diffusion  -  Chapter 15: atoms in a solid vibrate, atoms in a
+# liquid wander. Compare the mean-squared displacement at two temperatures:
+#   lmp -in in.cu_diffusion -var T 1000     (solid)
+#   lmp -in in.cu_diffusion -var T 1600     (liquid: melted first at 2500 K)
+
+variable        potfile index ../potentials/Cu_u3.eam
+variable        T index 1600
+units           metal
+atom_style      atomic
+boundary        p p p
+lattice         fcc 3.615
+region          box block 0 8 0 8 0 8        # 2048 atoms
+create_box      1 box
+create_atoms    1 box
+pair_style      eam
+pair_coeff      1 1 ${potfile}
+neighbor        2.0 bin
+neigh_modify    delay 5
+timestep        0.002
+thermo          1000
+
+# above the melting point? then melt the crystal first (20 ps at 2500 K)
+if "${T} > 1300" then &
+   "velocity all create 5000.0 1234 mom yes rot yes dist gaussian" &
+   "fix hot all npt temp 2500.0 2500.0 0.1 iso 0.0 0.0 1.0" &
+   "run 10000" &
+   "unfix hot" &
+else &
+   "velocity all create $(2*v_T) 1234 mom yes rot yes dist gaussian"
+
+# equilibrate at T (20 ps), then measure the MSD for 100 ps
+fix             1 all npt temp ${T} ${T} 0.1 iso 0.0 0.0 1.0
+run             10000
+reset_timestep  0
+compute         msd all msd
+fix             out all ave/time 50 1 50 c_msd[4] file msd_${T}K.txt
+run             50000

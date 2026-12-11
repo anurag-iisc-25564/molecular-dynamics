@@ -1,0 +1,10 @@
+N = 256 atoms; canonical std(T)/<T> = sqrt(2/(3N-3)) = 0.0511
+
+thermostat               <T>  std(T)/<T>
+velocity rescaling    1.0000      0.0000
+Berendsen             1.0000      0.0262
+Bussi (CSVR)          0.9992      0.0525
+Langevin              0.9996      0.0508
+none (NVE)            1.0206      0.0326
+
+saved fig_ch07_thermostats.png

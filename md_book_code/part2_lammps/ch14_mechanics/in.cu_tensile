@@ -1,0 +1,47 @@
+# in.cu_tensile  -  Chapter 14: tensile test of a copper single crystal
+# Pull along [100] at a strain rate of 1e9 1/s at 300 K. The sides are
+# free to shrink (zero pressure in y and z), like a real tensile test.
+# Run with:   lmp -in in.cu_tensile          (about 10-30 minutes on 1 core)
+#      or:    mpirun -np 4 lmp -in in.cu_tensile
+
+variable        potfile index ../potentials/Cu_u3.eam
+units           metal
+atom_style      atomic
+boundary        p p p
+lattice         fcc 3.615
+region          box block 0 10 0 10 0 10     # 4000 atoms
+create_box      1 box
+create_atoms    1 box
+pair_style      eam
+pair_coeff      1 1 ${potfile}
+neighbor        2.0 bin
+neigh_modify    delay 5
+timestep        0.002                        # 2 fs
+
+# ---------- 1. equilibrate at 300 K and zero pressure (20 ps) -------
+velocity        all create 600.0 4928459 mom yes rot yes dist gaussian
+fix             1 all npt temp 300.0 300.0 0.1 iso 0.0 0.0 1.0
+thermo_style    custom step temp pe press lx
+thermo          1000
+run             10000
+unfix           1
+
+# ---------- 2. pull along x ----------------------------------------
+variable        L0 equal $(lx)               # length before pulling
+reset_timestep  0
+fix             1 all npt temp 300.0 300.0 0.1 y 0.0 0.0 1.0 z 0.0 0.0 1.0
+fix             2 all deform 1 x erate 0.001 units box remap x   # 0.001 /ps
+
+variable        strain equal (lx-v_L0)/v_L0
+variable        sxx equal -pxx/10000         # stress in GPa
+variable        syy equal -pyy/10000
+variable        szz equal -pzz/10000
+fix             out all ave/time 10 10 100 v_strain v_sxx v_syy v_szz &
+                file stress_strain.txt
+
+compute         cna all cna/atom 3.09        # 1 = fcc, 2 = hcp, 5 = other
+dump            movie all custom 2500 tensile.lammpstrj id type x y z c_cna
+
+thermo_style    custom step temp v_strain v_sxx pe
+thermo          2500
+run             100000                       # 200 ps -> 20 % strain

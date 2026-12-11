@@ -1,0 +1,11 @@
+; topol_template.top - a box of SPC/E water using the OPLS-AA force field files
+; run_water.sh copies this to topol.top; gmx solvate then adds the SOL line.
+
+#include "oplsaa.ff/forcefield.itp"   ; atom types, combination rules, ...
+#include "oplsaa.ff/spce.itp"         ; the SPC/E water molecule, called SOL
+
+[ system ]
+SPC/E water box
+
+[ molecules ]
+; name    number

@@ -1,0 +1,16 @@
+40000 samples, mean U/N = -5.34477
+naive error std/sqrt(n)     = 3.25e-04
+block length     1 steps (40000 blocks): error = 3.25e-04
+block length     2 steps (20000 blocks): error = 4.58e-04
+block length     5 steps ( 8000 blocks): error = 7.11e-04
+block length    10 steps ( 4000 blocks): error = 9.58e-04
+block length    20 steps ( 2000 blocks): error = 1.23e-03
+block length    50 steps (  800 blocks): error = 1.72e-03
+block length   100 steps (  400 blocks): error = 2.20e-03
+block length   200 steps (  200 blocks): error = 2.84e-03
+block length   500 steps (   80 blocks): error = 3.70e-03
+block length  1000 steps (   40 blocks): error = 3.72e-03
+block length  2000 steps (   20 blocks): error = 4.28e-03
+block length  4000 steps (   10 blocks): error = 4.90e-03
+plateau error = 3.90e-03  -> statistical inefficiency s = 144 steps
+saved fig_ch23_blocking.png

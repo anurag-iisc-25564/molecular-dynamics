@@ -1,0 +1,29 @@
+Ch. 9  in.melt, step 0 (500 atoms):
+       Temp 3   E_pair -6.7733681   E_mol 0   TotEng -2.2823681   Press -3.7077825
+       lattice spacing a = 1.6795962
+
+Ch. 13 in.cu_morse_scan, energy per atom (eV):
+       a = 3.40 A   E = -3.349818   P = 375455.6 bar
+       a = 3.45 A   E = -3.435948   P = 256214.2 bar
+       a = 3.50 A   E = -3.493898   P = 157459.7 bar
+       a = 3.55 A   E = -3.521887   P = 79328.4 bar
+       a = 3.60 A   E = -3.535172   P = 12085.9 bar
+       a = 3.65 A   E = -3.530148   P = -42578.2 bar
+       a = 3.70 A   E = -3.507629   P = -85667.3 bar
+       a = 3.75 A   E = -3.473838   P = -120886.5 bar
+       a = 3.80 A   E = -3.428695   P = -148512.7 bar
+       a = 3.85 A   E = -3.372120   P = -168883.4 bar
+       a = 3.90 A   E = -3.309791   P = -184920.0 bar
+       minimum: a0 = 3.6100 A, E_coh = -3.5355 eV/atom, B = 140 GPa
+
+Ch. 13-15 Cu_u3.eam reference values (NIST Interatomic Potentials Repository):
+       a0 = 3.615 A, E_coh = -3.54 eV, E_vac = 1.284 eV, T_melt about 1280 K
+       C11 = 167.265 GPa, C12 = 124.153 GPa, C44 = 76.447 GPa
+       bulk modulus (C11 + 2 C12)/3 = 138.5 GPa
+       Young's modulus along [100] = 61.5 GPa
+       500-atom perfect crystal energy = 500 x (-3.54) = -1770 eV
+
+Ch. 16 SPC/E water:
+       dipole moment = 2.351 D
+       diffusion: 1 A^2/ps = 1e-8 m^2/s;  1 A^2/fs = 1e-5 m^2/s
+       energy: 1 kcal/mol = 4.184 kJ/mol = 0.0433641 eV

@@ -1,0 +1,36 @@
+; md.mdp - 1 ns production MD of lysozyme in water (no restraints)
+integrator      = md
+dt              = 0.002
+nsteps          = 500000      ; 1 ns (make it 5000000 for 10 ns)
+nstenergy       = 5000        ; every 10 ps
+nstlog          = 5000
+nstxout-compressed = 5000     ; positions every 10 ps
+compressed-x-grps  = System
+
+constraints     = h-bonds
+constraint-algorithm = lincs
+lincs-iter      = 1
+lincs-order     = 4
+
+cutoff-scheme   = Verlet
+nstlist         = 10
+pbc             = xyz
+coulombtype     = PME
+rcoulomb        = 1.0
+rvdw            = 1.0
+DispCorr        = EnerPres
+fourierspacing  = 0.16
+pme-order       = 4
+
+tcoupl          = V-rescale
+tc-grps         = Protein Non-Protein
+tau-t           = 0.1     0.1
+ref-t           = 300     300
+pcoupl          = C-rescale
+pcoupltype      = isotropic
+tau-p           = 2.0
+ref-p           = 1.0
+compressibility = 4.5e-5
+
+gen-vel         = no
+continuation    = yes
