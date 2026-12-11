@@ -1,5 +1,0 @@
-LJ argon: minimum at r = 3.822 A, well depth = 0.01032 eV
-Spring estimate of the vibration period: 1.267 ps
-start at r = 3.90 A: period = 1.278 ps, r swings between 3.754 and 3.900 A, energy drift = 3.1e-09 eV
-start at r = 4.50 A: period = 1.735 ps, r swings between 3.525 and 4.500 A, energy drift = 1.1e-07 eV
-saved fig_ch01_two_atoms.png

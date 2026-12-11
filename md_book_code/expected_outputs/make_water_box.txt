@@ -1,5 +1,0 @@
-512 molecules, 1536 atoms, box 24.8593 A, density 0.9970 g/cm^3
-closest atoms in different molecules: 1.194 A
-dipole moment of one molecule: 2.351 D
-total charge: +0.000000 e
-wrote spce_512.data
