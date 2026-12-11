@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01-md_from_scratch/Theory/Chapter 03 Physics toolkit.md",
+                "file": "01-md_from_scratch/Theory/Numerical integrator.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Chapter 03 Physics toolkit"
+              "title": "Numerical integrator"
             }
           }
         ]
@@ -188,17 +188,23 @@
   },
   "active": "019fe4c05bccd10f",
   "lastOpenFiles": [
-    "attachments/Pasted image 20261211145035.png",
-    "01-md_from_scratch/Theory/Chapter 02 Our first MD simulation.md",
-    "01-md_from_scratch/Theory/Chapter 01 Intro to Molecular Dynamics.md",
+    "attachments/Pasted image 20261211161631.png",
+    "attachments/Pasted image 20261211160140.png",
+    "attachments/Pasted image 20261211155722.png",
+    "attachments/Pasted image 20261211155448.png",
+    "attachments/Pasted image 20261211155043.png",
+    "attachments/output 5.png",
+    "attachments/Pasted image 20261211154810.png",
+    "attachments/4.png",
+    "attachments/Pasted image 20261211154141.png",
+    "attachments/Pasted image 20261211153727.png",
     "01-md_from_scratch/Theory/Chapter 03 Physics toolkit.md",
-    "attachments/Pasted image 20261211123714.png",
-    "attachments/output2.png",
-    "attachments/Pasted image 20261211111933.png",
+    "01-md_from_scratch/Theory/Chapter 02 Our first MD simulation.md",
+    "01-md_from_scratch/Theory/Numerical integrator.md",
+    "01-md_from_scratch/Theory/Chapter 01 Intro to Molecular Dynamics.md",
+    "01-md_from_scratch/Code/03_numerical_integrators.ipynb",
+    "attachments/Pasted image 20261211151538.png",
     "01-md_from_scratch/Code",
-    "attachments/Pasted image 20261211105625.png",
-    "attachments/Pasted image 20261211102825.png",
-    "attachments/Pasted image 20261211102132.png",
     "01-md_from_scratch/Theory",
     "attachments"
   ]

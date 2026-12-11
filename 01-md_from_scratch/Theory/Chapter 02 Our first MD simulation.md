@@ -1,4 +1,4 @@
- All the corresponding python implementation are present in ***01_first_simulation.ipynb*** in the code section
+> All the corresponding python implementation are present in ***01_first_simulation.ipynb*** in the code section
 
 ### Defining our physical system 
 
