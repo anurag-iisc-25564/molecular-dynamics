@@ -115,13 +115,13 @@ $$
 
 
 $$
-U^{*}(r^{*}) = 4[(r^{*})^{-12}-(r^{*})^{-6}]
+U^{\ast}(r^{\ast}) = 4\left[(r^{\ast})^{-12} - (r^{\ast})^{-6}\right]
 $$
 
 - Hence in this system we have :
 
 $$
- \boxed{\sigma^{*}=\epsilon^{*}=m_0^{*}=k_B^{*}=1}
+\boxed{\sigma^{\ast} = \epsilon^{\ast} = m_0^{\ast} = k_B^{\ast} = 1}
 $$
 
 
